@@ -1,37 +1,39 @@
-# Start here: Anik
+# Start here: Udit
 
-**Your part:** the question page that opens on a phone from a link.
+**Your part:** every page of the website except the question page.
 **Your repo:** https://github.com/dev-shubh-madara/briefready-frontend
 **Drag this folder when you upload:** `public`
 
 | File | What it does |
 | --- | --- |
-| `public/client.html` | The words and the empty page |
-| `public/client/client.css` | Sizes, spacing and buttons |
-| `public/client/client.js` | Loads the questions, checks the answers, sends them |
+| `index.html`, `css/intro.css`, `js/scene.js` | 3D front page and the glass |
+| `try.html`, `css/try.css`, `js/try.js` | Try page with the magnifying glass |
+| `signup.html`, `login.html`, `js/account.js` | Accounts |
+| `app.html`, `js/app.js` | Projects and one brief |
+| `admin.html`, `js/admin.js` | Admin panel |
+| `css/base.css`, `css/work.css` | Colours, buttons and layouts |
+| `kit/` | Shubh UI. Don't edit this folder. |
 
-## How it works
-
-1. The page takes the secret code from its address and asks the backend for the questions.
-2. Nothing is selected in advance, and "Not sure" is always allowed.
-3. If an answer is still vague, such as "soon", the question stays open and is asked again.
-
-To see it: sign in on https://briefready-tan-gamma.vercel.app, create a brief, press **Answer the questions**, then open the link on your phone.
+All of these are inside `public`.
 
 ## Your commits
 
 | No. | Do this | Example title |
 | --- | --- | --- |
-| 1 | Ask two people who don't study computer science to use the page. Rewrite the heading or intro in `client.html` where they stopped. | Make the question page intro easier to understand |
-| 2 | Test on two phones. Change what felt small or tight in `client.css`, for example `font-size` in `.choice` or `padding` in `fieldset`. | Make answer choices easier to tap on small phones |
-| 3 | Read every message in `client.js` (search for "Please"). Rewrite the ones that sound hard or cold. Change only the words inside the quotes. | Use friendlier messages when an answer is missing |
+| 1 | Open every page on a laptop and a phone. Write down three things that look wrong. Fix one in `base.css` or `work.css`. | Fix spacing of the project page on small screens |
+| 2 | Rewrite the labels or notes in `app.html` that you would say differently. | Make project page labels clearer |
+| 3 | Add one more sample to the try page: a button in `try.html` and its text under `SAMPLES` in `try.js`. | Add a restaurant sample to the try page |
+| 4 | Check text and button colours at the top of `base.css` for easy reading. Keep a change only if it looks better. | Improve text contrast on dark pages |
+
+To see your changes, run `python dev.py` in the repo folder and open http://127.0.0.1:3000. The look works without the backend.
 
 ## Judges may ask you
 
-- *Does the person need an account?* No. The link has a long random code and stops working after 14 days.
-- *Are the working hours shown here?* No. The backend never sends them to this page.
-- *Why at most five questions?* A long form gets ignored. More can be added later.
-- *Why does "soon" stay open?* A deadline needs a real date. The backend checks this, not the page.
+- *How does the 3D work?* WebGL draws up to 36,000 points. Each point has a place in three shapes, and scrolling moves it from one to the next. The engine comes from Shubh's GMS portfolio, and the README says so.
+- *How is the glass made?* The shader bends the picture at the edge of the panel and splits its colours. On other pages it is CSS.
+- *Why no React?* There are few screens, and plain JavaScript loads quickly.
+- *What if a device is slow?* The scene lowers its own resolution. Without WebGL the page still works.
+- *How is a pasted message kept safe?* `el()` adds it as plain text, so code inside a message cannot run.
 
 ## How to commit
 
